@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <!-- 印章滤镜:边缘晕染毛边 + 印面颗粒状缺墨,模拟朱砂盖章 -->
+    <filter id="stamp" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <!-- 低频噪声:让墨迹边缘起伏、像盖章时受力不均的晕染 -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.024" numOctaves="2" seed="7" result="rough"/>
+      <feDisplacementMap in="SourceGraphic" in2="rough" scale="4.2" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <!-- 高频颗粒噪声:阈值化成随机透明孔(印面缺墨/吃墨不匀) -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="13" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.75 0 0 -0.42" result="grainA"/>
+      <feComposite in="disp" in2="grainA" operator="in" result="inked"/>
+      <!-- 轻微模糊:墨渗透纸面的柔和感 -->
+      <feGaussianBlur in="inked" stdDeviation="0.4"/>
+    </filter>
+    <!-- 朱砂红径向渐变:中心浓、边缘略淡 -->
+    <radialGradient id="ink" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#d4332a"/>
+      <stop offset="70%" stop-color="#c02a22"/>
+      <stop offset="100%" stop-color="#a8241e"/>
+    </radialGradient>
+  </defs>
+
+  <g filter="url(#stamp)" fill="url(#ink)" stroke="url(#ink)">
+    <!-- 外圈粗环 -->
+    <circle cx="60" cy="60" r="52" fill="none" stroke-width="5.2"/>
+    <!-- 内圈细环(传统印章双环) -->
+    <circle cx="60" cy="60" r="43.5" fill="none" stroke-width="1.4"/>
+    <!-- 柯 -->
+    <text x="60" y="47" text-anchor="middle" dominant-baseline="central"
+          font-family="KaiTi, STKaiti, 楷体, SimSun, 宋体, serif" font-size="27" font-weight="700" stroke="none">柯</text>
+    <!-- 南 -->
+    <text x="60" y="76" text-anchor="middle" dominant-baseline="central"
+          font-family="KaiTi, STKaiti, 楷体, SimSun, 宋体, serif" font-size="27" font-weight="700" stroke="none">南</text>
+  </g>
+</svg>

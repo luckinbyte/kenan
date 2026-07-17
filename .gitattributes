@@ -1,0 +1,9 @@
+# 默认所有文本文件用 LF 归一化,避免 Windows 上 CRLF/LF 混入历史
+* text=auto eol=lf
+
+# 明确的二进制文件,不做换行符转换
+*.exe  binary
+*.png  binary
+*.jpg  binary
+*.ico  binary
+*.zip  binary
